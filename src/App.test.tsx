@@ -1,6 +1,6 @@
 ﻿// @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import App from './App'
 import { assetManifest } from './content/assets'
 import { STORAGE_KEY } from './game/progress'
@@ -76,7 +76,6 @@ describe('application integration', () => {
     expect((screen.getByRole('button',{name:/2 dicembre, si apre/}) as HTMLButtonElement).disabled).toBe(true)
   })
   it('updates the travel plaque after completion, import and reset', async () => {
-    vi.spyOn(window, 'confirm').mockReturnValue(true)
     const {container} = render(<App/>)
     expect(screen.getByRole('status', {name: 'Viaggio: 0 giornate completate su 24'}).textContent).toContain('00 / 24')
     fireEvent.click(screen.getByRole('button', {name: /1 dicembre, disponibile/}))
@@ -87,8 +86,12 @@ describe('application integration', () => {
     fireEvent.click(screen.getByRole('button', {name:'Backup progressi'}))
     const input = container.querySelector('input[type=file]')!
     fireEvent.change(input, {target:{files:[{text: async () => JSON.stringify({version:1, completedDayIds:[1, 3, 8], revealedHintDayIds:[], lastVisitedDay:null})}]}})
+    const importDialog = await screen.findByRole('dialog', {name:'Importare il backup?'})
+    fireEvent.click(within(importDialog).getByRole('button', {name:'Importa backup'}))
     await waitFor(() => expect(screen.getByRole('status', {name: 'Viaggio: 3 giornate completate su 24'}).textContent).toContain('03 / 24'))
     fireEvent.click(screen.getByRole('button', {name:'Cancella progressi'}))
+    const resetDialog = screen.getByRole('dialog', {name:'Cancellare i progressi?'})
+    fireEvent.click(within(resetDialog).getByRole('button', {name:'Cancella progressi'}))
     expect(screen.getByRole('status', {name: 'Viaggio: 0 giornate completate su 24'}).textContent).toContain('00 / 24')
   })
   it('shows the supplied train and keeps the calendar usable if the image fails', () => {
@@ -173,12 +176,13 @@ describe('application integration', () => {
     expect(screen.getByText('Giorno 01')).toBeTruthy()
   })
   it('imports valid progress after confirmation and rejects invalid versions without changing saved data', async () => {
-    vi.spyOn(window,'confirm').mockReturnValue(true)
     const {container, unmount} = render(<App/>)
     fireEvent.click(screen.getByRole('button',{name:'Backup progressi'}))
     const input = container.querySelector('input[type=file]')!
     const valid = {text: async () => JSON.stringify({version:1,completedDayIds:[1],revealedHintDayIds:[],lastVisitedDay:1})}
     fireEvent.change(input,{target:{files:[valid]}})
+    const dialog = await screen.findByRole('dialog',{name:'Importare il backup?'})
+    fireEvent.click(within(dialog).getByRole('button',{name:'Importa backup'}))
     await waitFor(() => expect(screen.getByText('Backup importato.')).toBeTruthy())
     const stored = localStorage.getItem(STORAGE_KEY)
     expect(JSON.parse(stored!).completedDayIds).toEqual([1])
@@ -189,6 +193,21 @@ describe('application integration', () => {
     render(<App/>)
     fireEvent.click(screen.getByRole('button',{name:'Diario'}))
     expect(screen.getByText('Storia uno')).toBeTruthy()
+  })
+  it('leaves progress unchanged when import or deletion is cancelled', async () => {
+    const original={version:1,completedDayIds:[1],revealedHintDayIds:[],lastVisitedDay:1}
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(original))
+    const {container}=render(<App/>)
+    fireEvent.click(screen.getByRole('button',{name:'Backup progressi'}))
+    fireEvent.click(screen.getByRole('button',{name:'Cancella progressi'}))
+    const reset=screen.getByRole('dialog',{name:'Cancellare i progressi?'})
+    fireEvent.click(within(reset).getByRole('button',{name:'Annulla'}))
+    expect(JSON.parse(localStorage.getItem(STORAGE_KEY)!)).toEqual(original)
+    const input=container.querySelector('input[type=file]')!
+    fireEvent.change(input,{target:{files:[{text:async()=>JSON.stringify({...original,completedDayIds:[1,2]})}]}})
+    const dialog=await screen.findByRole('dialog',{name:'Importare il backup?'})
+    fireEvent.click(within(dialog).getByRole('button',{name:'Annulla'}))
+    expect(JSON.parse(localStorage.getItem(STORAGE_KEY)!)).toEqual(original)
   })
   it('exports the versioned progress as JSON', () => {
     const progress = {version:1,completedDayIds:[1],revealedHintDayIds:[],lastVisitedDay:1}

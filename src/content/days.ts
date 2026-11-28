@@ -7,5 +7,10 @@ import { day05 } from './day05'
 import { day06 } from './day06'
 import { day07 } from './day07'
 import { day08 } from './day08'
-export const authoredDays: DayDefinition[] = [day01, day02, day03, day04, day05, day06, day07, day08]
+import { day09 } from './day09'
+import { day10 } from './day10'
+import { day11 } from './day11'
+import { day12 } from './day12'
+import { day13 } from './day13'
+export const authoredDays: DayDefinition[] = [day01, day02, day03, day04, day05, day06, day07, day08, day09, day10, day11, day12, day13]
 export const days: DayDefinition[] = Array.from({ length: 24 }, (_, index) => authoredDays.find(definition => definition.day === index + 1) ?? { day: index + 1, status: 'draft' })

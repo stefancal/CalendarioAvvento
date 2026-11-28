@@ -1,4 +1,4 @@
-﻿// @vitest-environment jsdom
+// @vitest-environment jsdom
 import { afterEach, describe, expect, it } from 'vitest'
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import DraftPreviews from './DraftPreviews'
@@ -10,7 +10,7 @@ import { completeDay } from '../game/engine'
 afterEach(() => {cleanup(); localStorage.clear()})
 describe('anteprime isolate', () => {
   it('keeps unfinished days draft and rejects completion for every answer', () => {
-    for (let day=9; day<=24; day++) {
+    for (let day=14; day<=24; day++) {
       const definition = days[day-1]
       expect(definition.status).toBe('draft')
       const progress = emptyProgress()
@@ -40,4 +40,5 @@ describe('anteprime isolate', () => {
     expect(screen.getByLabelText('Appunti: corrispondenze simbolo–lettera')).toBeTruthy()
   })
 })
+
 

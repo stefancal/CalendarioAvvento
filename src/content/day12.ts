@@ -1,0 +1,15 @@
+﻿import type { DayDefinition } from '../game/types'
+import config from './day12-config.json'
+const intro = `La ricevuta trovata nella valigia ti conduce all’ufficio postale della stazione. Dietro il banco, in uno scomparto riservato alla corrispondenza trattenuta, trovi sei lettere firmate da Elia Vetro. Nessuna è mai partita. Accanto alle lettere ci sono un registro di smistamento e una tabella dei timbri. Elia sembra aver affidato a questa procedura un messaggio destinato a chi avrebbe seguito le sue tracce. Ricostruisci il messaggio e scopri dove conduce.`
+const success = `CUPOLA. Sul retro del registro, sotto la piega della copertina, riconosci una nota di Elia: «La notte del 24 dicembre non sarò più qui. Se le mie lettere ti hanno condotto fin qui, cerca la cupola sopra il vecchio laboratorio. Le stelle conservano ciò che gli orologi non possono misurare.» Un passaggio di servizio conduce alla scala della cupola, dove Elia aveva allestito un laboratorio nascosto. La corrispondenza dimostra che aveva previsto la propria scomparsa, ma non ne spiega ancora il motivo.`
+export const letterTranscript = `CORRISPONDENZA TRATTENUTA — 24 DICEMBRE 1976\n\n${config.letters.map(letter => `${letter.id} — ${letter.recipient}\n${letter.address}\nTimbro: ${letter.stamp}\n${letter.body.split('\n').map((line,index)=>`Riga ${index+1}: ${line}`).join('\n')}\nE. Vetro`).join('\n\n')}`
+export const registerTranscript = `REGISTRO DI SMISTAMENTO\nLinea 24 — Procedura riservata — 24/12/1976\n\n${config.constraints.join('\n')}\n\nOgni lettera occupa un solo posto, da 1 a 6.\nLeggere i risultati nell’ordine di smistamento.`
+export const stampsTranscript = `TABELLA DEI TIMBRI\nRiga del testo — parola — lettera\nContare da 1; ignorare la punteggiatura.\nEscludere indirizzo, intestazione e firma.\n\n${Object.entries(config.stampRules).map(([name,parts])=>`${name}: ${parts.join(' / ')}`).join('\n')}`
+export const day12:DayDefinition={day:12,status:'ready',title:'Le lettere mai spedite',intro,documents:[
+ {id:'letters',title:'Corrispondenza trattenuta',alt:'Sei lettere di Elia, ciascuna con indirizzo e timbro.',text:letterTranscript,fallbackText:true,preserveLines:true},
+ {id:'register',title:'Registro di smistamento',alt:'Registro con le regole di smistamento delle lettere.',text:registerTranscript,fallbackText:true,preserveLines:true},
+ {id:'stamps',title:'Tabella dei timbri',alt:'Tabella dei timbri e delle posizioni nel testo.',text:stampsTranscript,fallbackText:true,preserveLines:true},
+],puzzle:{type:'text',label:'Messaggio ricostruito',prompt:'Quale parola indicano le lettere?',normalization:{trim:true,caseInsensitive:true},validate:value=>value===config.solution.toLocaleLowerCase('it'),errorMessage:'Il messaggio non è ancora completo. Rileggi le lettere e riprova.',successMessage:'Il messaggio indica una nuova destinazione.'},hintTitle:'Le lettere in cammino',hint:`Prima le buste rimetti in cammino,
+poi ogni timbro ti indica un destino.
+Tre piccoli passi nel testo d'amore,
+e sei voci insieme ti aprono il cuore.`,success,diary:'',diarySections:[{type:'narration',text:intro},{type:'narration',text:success}]}

@@ -1,0 +1,3 @@
+const specs: [number,number,string,string?][] = [
+ [0,0,'WE'],[0,1,'WE'],[0,2,'WE'],[0,3,'WE','G'],[0,4,'WE'],[0,5,'WE','S1'],[0,6,'WE'],[0,7,'WS','A'],[1,7,'NS'],[2,7,'NW','B'],[2,6,'EW'],[2,5,'EW'],[2,4,'EW'],[2,3,'EW'],[2,2,'EW'],[2,1,'EW'],[2,0,'ES','C'],[3,0,'NS'],[4,0,'NE','D'],[4,1,'WE'],[4,2,'WE'],[4,3,'WE'],[4,4,'WE'],[4,5,'WE'],[4,6,'WE'],[4,7,'WS','E'],[5,7,'NS'],[6,7,'NW','F'],[6,6,'EW'],[6,5,'EW'],[6,4,'EW','H'],[6,3,'EW'],[6,2,'EW','S2'],[6,1,'EW'],[6,0,'EW']]
+export const route = specs.map(([row,col,p,id]) => ({row,col,ports:[...p],control:id && !id.startsWith('S') ? id : null,slider:id?.startsWith('S') ? id : null}))

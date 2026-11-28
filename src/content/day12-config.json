@@ -1,0 +1,86 @@
+{
+  "letters": [
+    {
+      "id": "A",
+      "recipient": "Ada",
+      "address": "Via dei Tigli 18",
+      "stamp": "ROMBO",
+      "body": "La neve copre ogni tetto.\nHo lasciato il pane vicino al fuoco.\nSpero di tornare prima di Natale."
+    },
+    {
+      "id": "B",
+      "recipient": "Bruno",
+      "address": "Via del Ponte 12",
+      "stamp": "CERCHIO",
+      "body": "Una candela illumina la finestra.\nOgni sera custodisco il nostro ricordo.\nConserva per me un posto a tavola."
+    },
+    {
+      "id": "C",
+      "recipient": "Clara",
+      "address": "Via della Torre 27",
+      "stamp": "STELLA",
+      "body": "Le campane suonano lontano.\nIl cielo sembra illuminato stanotte.\nRicorda le nostre passeggiate."
+    },
+    {
+      "id": "D",
+      "recipient": "Dario",
+      "address": "Via della Neve 15",
+      "stamp": "QUADRATO",
+      "body": "Custodisci la nostra vecchia lanterna.\nLa notte sarà lunga e silenziosa.\nNon dimenticare il calore di casa."
+    },
+    {
+      "id": "E",
+      "recipient": "Elena",
+      "address": "Via del Bosco 21",
+      "stamp": "TRIANGOLO",
+      "body": "Aspetto il ritorno della luce.\nLa casa profuma di biscotti.\nTi scriverò ancora, cara Elena."
+    },
+    {
+      "id": "F",
+      "recipient": "Fabio",
+      "address": "Via della Fonte 24",
+      "stamp": "CROCE",
+      "body": "Porta con te il ricordo di ieri.\nIl gelo non spegne speranza alcuna.\nCi ritroveremo sotto le stelle."
+    }
+  ],
+  "constraints": [
+    "D precede immediatamente B.",
+    "F occupa il terzo posto.",
+    "A segue immediatamente F.",
+    "C precede E.",
+    "D precede F."
+  ],
+  "stampRules": {
+    "QUADRATO": [
+      1,
+      1,
+      1
+    ],
+    "CERCHIO": [
+      2,
+      3,
+      2
+    ],
+    "CROCE": [
+      2,
+      5,
+      2
+    ],
+    "ROMBO": [
+      1,
+      4,
+      1
+    ],
+    "STELLA": [
+      2,
+      4,
+      2
+    ],
+    "TRIANGOLO": [
+      3,
+      4,
+      2
+    ]
+  },
+  "solution": "CUPOLA"
+}

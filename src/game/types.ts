@@ -1,4 +1,4 @@
-﻿export type DocumentDefinition = { id: string; title: string; text: string; fallbackText?: boolean; src?: string; alt?: string; description?: string; image?: string; imageAlt?: string; format?: 'anomalies' | 'ticket' | 'register'; discoveries?: DiarySection[] }
+﻿export type DocumentDefinition = { id: string; title: string; text: string; fallbackText?: boolean; preserveLines?: boolean; src?: string; alt?: string; description?: string; image?: string; imageAlt?: string; format?: 'anomalies' | 'ticket' | 'register'; discoveries?: DiarySection[] }
 export type PuzzleAnswer = string | Record<string, string> | boolean[]
 export type LogicGrid = { title?: string; rows: string[]; columns: string[] }
 type PuzzleBase = { prompt: string; subtitle?: string; errorMessage?: string; successMessage?: string; notes?: LogicGrid | LogicGrid[]; notesTextLabel?: string }

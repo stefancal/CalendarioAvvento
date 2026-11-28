@@ -2,7 +2,7 @@
 import { assetManifest } from '../content/assets'
 import type { DocumentDefinition } from '../game/types'
 
-type Evidence = { id: string; title: string; src?: string; alt: string; description?: string; fallbackText?: string }
+type Evidence = { id: string; title: string; src?: string; alt: string; description?: string; fallbackText?: string; preserveLines?: boolean }
 
 function EvidenceCard({item, open}: {item: Evidence; open: () => void}) {
   const [failed, setFailed] = useState(false)
@@ -38,8 +38,8 @@ function EvidenceViewer({items, initialIndex, close}: {items: Evidence[]; initia
     {items.length > 1 && <nav className="evidence-navigation" aria-label="Navigazione tra i reperti"><button type="button" disabled={index === 0} onClick={() => navigate(index - 1)}><span aria-hidden="true">←</span> Precedente</button><span className="evidence-count">{index + 1} / {items.length}</span><button type="button" disabled={index === items.length - 1} onClick={() => navigate(index + 1)}>Successivo <span aria-hidden="true">→</span></button></nav>}
     <div className="evidence-scroll" ref={scrollRef} tabIndex={0} aria-label="Immagine del reperto, scorri per esplorare">
       {item.description && <p className="evidence-description">{item.description}</p>}
-      {item.src && !failed ? <div className="evidence-full" style={{width: `${zoom * 100}%`}}><img src={item.src} alt={item.alt} onError={() => { setFailed(true); if (import.meta.env.DEV) console.warn(`Immagine non disponibile per il reperto: ${item.title}`, item.src) }}/></div> : item.fallbackText ? <article className="evidence-transcript" style={{width: `${zoom * 100}%`}}><p>{item.fallbackText}</p></article> : <p className="evidence-missing">{item.title} — immagine non disponibile.</p>}
-      {item.src && !failed && item.fallbackText && <details className="evidence-accessible-text"><summary>Leggi la trascrizione</summary><p>{item.fallbackText}</p></details>}
+      {item.src && !failed ? <div className="evidence-full" style={{width: `${zoom * 100}%`}}><img src={item.src} alt={item.alt} onError={() => { setFailed(true); if (import.meta.env.DEV) console.warn(`Immagine non disponibile per il reperto: ${item.title}`, item.src) }}/></div> : item.fallbackText ? <article className="evidence-transcript" style={{width: `${zoom * 100}%`}}><p className={item.preserveLines ? "evidence-preserve-lines" : undefined}>{item.fallbackText}</p></article> : <p className="evidence-missing">{item.title} — immagine non disponibile.</p>}
+      {item.src && !failed && item.fallbackText && <details className="evidence-accessible-text"><summary>Leggi la trascrizione</summary><p className={item.preserveLines ? "evidence-preserve-lines" : undefined}>{item.fallbackText}</p></details>}
     </div>
     <div className="evidence-zoom" role="group" aria-label="Zoom del reperto">
       <svg className="evidence-zoom-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m14.5 14.5 5 5"/></svg>
@@ -52,7 +52,7 @@ function EvidenceViewer({items, initialIndex, close}: {items: Evidence[]; initia
 
 export function EvidenceGallery({day, documents}: {day: number; documents: DocumentDefinition[]}) {
   const [selected, setSelected] = useState<Evidence | null>(null)
-  const items: Evidence[] = documents.map(d => ({id: d.id, title: d.title, src: assetManifest.documents[day]?.[d.id] ?? d.src ?? d.image, alt: d.alt ?? d.imageAlt ?? d.title, description: d.description, fallbackText: d.fallbackText ? d.text : undefined}))
+  const items: Evidence[] = documents.map(d => ({id: d.id, title: d.title, src: assetManifest.documents[day]?.[d.id] ?? d.src ?? d.image, alt: d.alt ?? d.imageAlt ?? d.title, description: d.description, preserveLines: d.preserveLines, fallbackText: d.fallbackText ? d.text : undefined}))
   return <section className="evidence-gallery" aria-labelledby={`evidence-heading-${day}`}><div className="evidence-heading"><p className="eyebrow">Le tracce del viaggio</p><h2 id={`evidence-heading-${day}`}>Indizi e reperti</h2><p>Esamina i reperti per risolvere l’enigma.</p></div>{items.length ? <div className="evidence-grid">{items.map(item => <EvidenceCard key={item.id} item={item} open={() => setSelected(item)}/>)}</div> : <p>Nessun reperto disponibile.</p>}{selected && <EvidenceViewer items={items} initialIndex={items.findIndex(item => item.id === selected.id)} close={() => setSelected(null)}/>}</section>
 }
 
