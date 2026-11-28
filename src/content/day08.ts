@@ -26,13 +26,16 @@ export const day08: DayDefinition = {
     {id:'protocol', title:'Protocollo di riattivazione', fallbackText:true, text:'Escludere le trasmissioni di PROVA. Ordinare i dispacci di SERVIZIO secondo l’ora di ricezione, dal primo all’ultimo. Tradurre i cinque impulsi di ciascun dispaccio in una cifra usando il manuale. Inserire le quattro cifre nell’ordine ricostruito sul selettore.'},
   ],
   puzzle: {type:'numeric', label:'Codice a quattro cifre', digits:4, subtitle:'Quale codice di quattro cifre riattiva il selettore della cabina?', prompt:'Inserisci le quattro cifre.', errorMessage:'La trasmittente gracchia: uno degli impulsi è fuori tempo.', successMessage:'Quattro scatti secchi. Il cassetto della cabina si apre.', validate: value => value === '4826'},
-  hintTitle:'Il sussurro dei fili', hint:`Cinque voci nella notte,
-una prova fa le smorfie.
-Chi è venuto per davvero
-segua il tempo, passo leggero.
-Punti e tratti, senza fretta,
-ogni cinquina una cifra aspetta.
-Dal più presto fino all’ultimo segnale,
-quattro numeri apriran il finale.`,
+  hintTitle: `Il sussurro dei fili`, hint: `Cinque messaggi attraversano la notte,
+ma non tutte le voci vanno accolte.
+
+C'è chi parla soltanto per provare,
+senza avere un viaggio da raccontare.
+
+Fra punti e tratti cerca un significato,
+nel linguaggio che il rame ha tramandato.
+
+Lascia che il tempo accompagni ogni voce,
+e il silenzio ritroverà la sua luce.`,
   success, diary:'', diarySections:[{type:'narration', text:intro}, {type:'narration', text:success}],
 }

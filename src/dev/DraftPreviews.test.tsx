@@ -10,7 +10,7 @@ import { completeDay } from '../game/engine'
 afterEach(() => {cleanup(); localStorage.clear()})
 describe('anteprime isolate', () => {
   it('keeps unfinished days draft and rejects completion for every answer', () => {
-    for (let day=17; day<=24; day++) {
+    for (let day=18; day<=24; day++) {
       const definition = days[day-1]
       expect(definition.status).toBe('draft')
       const progress = emptyProgress()

@@ -1,25 +1,62 @@
-﻿import { expandedSolved } from './day09-expanded'
+import { expandedSolved } from './day09-expanded'
 import type { DayDefinition } from '../game/types'
-const intro = `Il rumore del timbro ti guida nel corridoio, poi si interrompe. Resti in ascolto davanti alla porta socchiusa dell’ufficio degli ordini e delle autorizzazioni. Nessun passo risponde al tuo; soltanto il legno si assesta piano mentre entri.
+const intro = `Il timbro batte ancora.
 
-La luce cade su scaffali di fascicoli e su un tavolo dove la polvere conserva il segno rettangolare di un foglio rimosso. Ripensi all’autorizzazione nella cabina e alla firma nascosta dall’inchiostro. La frase attribuita a Elia continua a risuonare nella memoria: «Se il segnale tace, cercate chi ha firmato l’ordine.» Non sai ancora quale ordine cercare, né chi abbia lasciato quel messaggio.
+Un colpo secco, seguito da una breve pausa. Poi un altro, identico al precedente. Lo senti provenire dall'altra estremità del corridoio, oltre una porta dalla quale filtra una sottile striscia di luce.
 
-Tocchi il gettone della cabina nella tasca. Il suo peso ti ricorda che appartiene alla Linea 24, come gli strumenti abbandonati in questa stanza; non sembra indicare una serratura. La voce del Controllore ti ha accompagnata fin qui, ma non basta a spiegare il silenzio dell’ufficio o il timbro che hai sentito.
+Ti avvicini lentamente, aspettandoti quasi di sorprendere un impiegato intento a sistemare gli ultimi documenti prima della partenza. Ma quando raggiungi la soglia, il rumore si interrompe.
 
-Sulla parete opposta domina un grande quadro meccanico. Una rete di binari attraversa la superficie scura fra due estremità segnate. Tessere mobili interrompono la linea, mentre sottili giunture mostrano dove le parti possono muoversi. Una targhetta lo descrive come il collegamento fra la cabina e l’archivio delle autorizzazioni. Accanto è rimasto un manuale, protetto da una copertina consumata.
+L'ufficio è vuoto.
 
-Ti avvicini. Il quadro non è soltanto una mappa: ogni scatto sembra destinato a mettere in movimento qualcosa oltre il muro. Apri il manuale e osservi le connessioni, cercando di capire come riportare continuità alla linea. Dall’altra parte potrebbe esserci l’archivio; per ora, nella stanza, senti soltanto il tuo respiro.`
-const success = `Una linea di lampade si accende sul quadro e percorre lentamente i binari fino all’uscita. Il bagliore raggiunge l’ultimo tratto; oltre la parete risponde un colpo basso, seguito dal cigolio di una porta di servizio che si apre. Non senti più il timbro.
+Sulla scrivania riposa un timbro di legno, accanto a un tampone d'inchiostro ormai secco. Una piccola ghirlanda circonda il calamaio e, sotto il vetro che protegge il piano del tavolo, qualcuno ha conservato una cartolina natalizia. Raffigura una locomotiva che attraversa un paesaggio innevato, sotto un cielo pieno di stelle.
 
-Ti avvicini al telaio. In una fessura, prima nascosta dall’ombra, sporge il bordo di un foglio. Lo estrai con cautela: è una ricevuta originale di instradamento, datata alla notte del 24 dicembre 1976. Una parte del timbro è stata cancellata, e la firma è irriconoscibile. Non puoi attribuirla a nessuno.
+Alle pareti, scaffali di fascicoli custodiscono gli ordini e le autorizzazioni della Linea 24. Qui venivano decise le partenze, assegnati i binari e approvati i cambiamenti di percorso. Ti domandi quante persone abbiano affidato il proprio viaggio a decisioni prese proprio in questa stanza, senza conoscerne nemmeno l'esistenza.
 
-Il testo che rimane leggibile indica che il treno non fu semplicemente fermato. Venne dirottato su un tracciato non riportato sulle mappe ordinarie. Rileggi la frase, seguendo con il dito il margine della carta senza toccare l’inchiostro. È una traccia concreta, ma non spiega chi abbia disposto il cambiamento né dove conducesse quella linea.
+Ripensi alla frase attribuita a Elia, ritrovata nella cabina dei segnali.
 
-Conservi la ricevuta e guardi verso la porta aperta. Una scala scende nell’archivio inferiore degli ordini; l’aria che sale porta con sé odore di carta vecchia e metallo freddo. Le lampade del quadro restano accese alle tue spalle. Fai il primo passo verso il basso, con la sensazione che fra quei fascicoli possa trovarsi l’ordine cercato, o soltanto un’altra domanda.`
-export const day09: DayDefinition = {day:9,status:'ready',title:'Il quadro degli scambi proibiti',intro, documents:[{id:'switchboard-guide',title:'Istruzioni del quadro',text:"Il quadro ha tre piani collegati in sequenza. Usa i pulsanti dei piani per passare da uno all'altro: l'uscita a destra di un piano porta all'ingresso a sinistra del successivo. Tocca una tessera per ruotarla di 90 gradi. Le tessere con la stessa lettera sono accoppiate: ruotando una, anche l'altra ruota nello stesso senso. Ogni giunto deve combaciare sui due lati. Completa un collegamento continuo su tutti e tre i piani. Alcune diramazioni sono ingannevoli. Puoi annullare o ricominciare senza limite di manovre.",fallbackText:true}], puzzle:{type:'numeric',label:'Quadro',digits:243,prompt:'Ricollega ingresso e uscita.',validate:value => expandedSolved([...value].map(Number)),successMessage:'Il collegamento è completo.'}, hintTitle:'La danza degli scambi',hint:`Se un binario si sposta,
-un altro gli risponde.
-Segui la strada nascosta
-tra le tre profondità del quadro.
-Quando una svolta sembra giusta,
-guarda anche chi le sta accanto.`,success,diary:'',diarySections:[{type:'narration',text:intro},{type:'narration',text:success}]}
+«Se il segnale tace, cercate chi ha firmato l'ordine.»
+
+Qualcuno ha cercato di cancellare quella firma. E qualcuno, forse la stessa persona, ha lasciato abbastanza tracce perché tu potessi arrivare fin qui.
+
+La luce della scrivania illumina appena un grande quadro meccanico fissato alla parete. Sulla sua superficie corre un intreccio di piccoli binari metallici, simili a quelli dei modellini osservati nella bottega di Valbruma. Questa volta, però, non sembrano appartenere a un giocattolo.
+
+Ti avvicini al quadro. Da qualche parte, dietro il muro, percepisci una vibrazione leggera, profonda, quasi il passaggio lontano di un convoglio.
+
+La Linea 24 non compare più sulle mappe. Eppure, qualcosa continua a muoversi lungo i suoi binari.
+
+Accanto al quadro trovi un vecchio manuale di servizio. Lo apri, mentre l'ufficio torna a immergersi nel silenzio.`
+const success = `Una piccola luce si accende sul quadro.
+
+Ne segue un'altra, poi un'altra ancora, finché un filo luminoso attraversa i binari metallici da un'estremità all'altra. Per un momento hai l'impressione di osservare dall'alto il viaggio di un treno minuscolo, diretto verso una destinazione che non riesci a vedere.
+
+Dietro la parete risuona un colpo profondo. Una porta di servizio si apre lentamente.
+
+Ma prima di raggiungerla, noti un foglio che sporge da una fessura del telaio. Lo estrai con cautela. È una ricevuta originale di instradamento, datata 24 dicembre 1976.
+
+Parte del timbro è stata cancellata e la firma è irriconoscibile. Una riga, tuttavia, è rimasta intatta.
+
+Quella notte, la Linea 24 non è stata semplicemente fermata.
+
+È stata dirottata su un tracciato che non compare sulle mappe ordinarie.
+
+Ti torna in mente la locomotiva incontrata la prima sera, immobile nella nebbia. Fino a questo momento ti sei chiesta come fosse possibile che un intero treno fosse scomparso. Adesso cominci a porti una domanda diversa.
+
+E se non fosse scomparso affatto? Se avesse semplicemente raggiunto un luogo dal quale nessuno sapeva come riportarlo indietro?
+
+Oltre la porta aperta, una scala scende nell'archivio inferiore. L'aria che sale odora di carta, ferro e legno umido.
+
+Conservi la ricevuta e ti avvicini al primo gradino.
+
+Da quando sei salita sulla Linea 24, hai seguito le tracce di un uomo scomparso. Ora, per la prima volta, hai la sensazione di seguire anche il percorso del suo treno.`
+export const day09: DayDefinition = {day:9,status:'ready',title:'Il quadro degli scambi proibiti',intro, documents:[{id:'switchboard-guide',title:'Istruzioni del quadro',text:"Il quadro ha cinque piani collegati in sequenza. Usa i pulsanti dei piani per passare da uno all'altro: l'uscita a destra di un piano porta all'ingresso a sinistra del successivo. Tocca una tessera per ruotarla di 90 gradi. Le tessere con la stessa lettera sono accoppiate: ruotando una, anche l'altra ruota nello stesso senso. Ogni giunto deve combaciare sui due lati. Completa un collegamento continuo su tutti e cinque i piani. Alcune diramazioni sono ingannevoli. Puoi annullare o ricominciare senza limite di manovre.",fallbackText:true}], puzzle:{type:'numeric',label:'Quadro',digits:405,prompt:'Ricollega ingresso e uscita.',validate:value => expandedSolved([...value].map(Number)),successMessage:'Il collegamento è completo.'}, hintTitle: `La danza dei binari`, hint: `Fra mille sentieri di ferro intrecciati,
+alcuni destini rimangono legati.
+
+Se un binario cambia direzione,
+un altro gli risponde, senza esitazione.
+
+Non basta raggiungere una nuova soglia,
+se il cammino seguente si spezza e si spoglia.
+
+Segui il viaggio attraverso ogni piano,
+finché ciò che era diviso si stringe la mano.`,success,diary:'',diarySections:[{type:'narration',text:intro},{type:'narration',text:success}]}
 

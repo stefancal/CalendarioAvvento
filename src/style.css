@@ -1152,3 +1152,12 @@ main.day-main { max-width: none; padding-inline: clamp(24px, 3.35vw, 48px); }
 .archive-puzzle.postcard-drawer form label { display:block; margin-bottom:.75rem; color:#f5dfbc; text-align:center; }
 .postcard-drawer .numeric-code { margin-inline:auto; }
 .postcard-drawer .puzzle-actions { margin-top:1.15rem; }
+
+/* Stato del collegamento del singolo piano. */
+.switchboard .floor-status { display:flex; align-items:center; gap:.6rem; margin:.75rem 0 1rem; padding:.65rem .8rem; border:1px solid #776044; border-radius:3px; background:#292321; color:#e7d3b4; font-size:.9rem; line-height:1.4; }
+.switchboard .floor-status.is-connected { border-color:#a9b986; background:linear-gradient(110deg,#364332,#2b3026); color:#f1f2d9; }
+.floor-status-light { width:.7rem; height:.7rem; flex:none; border:1px solid #a58a5d; border-radius:50%; background:#4e4134; }
+.floor-status.is-connected .floor-status-light { background:#d5efaa; border-color:#e7f5c4; box-shadow:0 0 9px #b5e77f; animation:floor-signal 1.2s ease-out; }
+.floor-connected-mark { color:inherit; font-weight:700; }
+@keyframes floor-signal { 0% { transform:scale(.6); box-shadow:0 0 0 #b5e77f; } 55% { transform:scale(1.35); box-shadow:0 0 16px #d0ff99; } 100% { transform:scale(1); box-shadow:0 0 9px #b5e77f; } }
+@media (prefers-reduced-motion:reduce) { .floor-status.is-connected .floor-status-light { animation:none; } }
