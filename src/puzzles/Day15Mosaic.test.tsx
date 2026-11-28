@@ -18,3 +18,8 @@ it('consente di svuotare un alloggiamento e mantiene la scelta vicina',async()=>
  function Harness(){const [p,setP]=useState<Progress>(()=>({...emptyProgress(),day15Frequencies:['W','R',null,null,null,null]}));return <DayPanel day={day15} progress={p} update={setP}/>}
  const user=userEvent.setup();render(<Harness/>);await user.click(screen.getByRole('button',{name:/Alloggiamento 2:/}));await user.click(screen.getByRole('button',{name:'Svuota alloggiamento 2'}));expect(screen.getByRole('button',{name:'Alloggiamento 2: vuoto'})).toBeTruthy();expect(screen.getByRole('button',{name:'Alloggiamento 1: Avorio, cerchio'})).toBeTruthy()
 })
+it('svuota tutti gli alloggiamenti e cancella il messaggio precedente',async()=>{
+ const start:Progress={...emptyProgress(),day15Frequencies:['W','R',null,null,null,null]}
+ function Harness(){const [p,setP]=useState(start);return <DayPanel day={day15} progress={p} update={next=>{setP(next);saveProgress(next)}}/>}
+ const user=userEvent.setup();render(<Harness/>);await user.click(screen.getByRole('button',{name:'Conferma frequenze'}));expect(screen.getByText(/non sono ancora in equilibrio/)).toBeTruthy();await user.click(screen.getByRole('button',{name:'Svuota tutto'}));expect(screen.queryByText(/non sono ancora in equilibrio/)).toBeNull();expect(loadProgress().day15Frequencies).toEqual(Array(6).fill(null));expect(screen.getByRole('button',{name:'Alloggiamento 1: vuoto'}).getAttribute('aria-pressed')).toBe('true')
+})

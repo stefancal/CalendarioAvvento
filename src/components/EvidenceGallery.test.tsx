@@ -26,9 +26,9 @@ it('cambia reperto con uno scorrimento orizzontale, senza interferire con zoom o
  fireEvent.click(screen.getByRole('button',{name:'Ingrandisci +'}));swipe(100,150,250,150);expect(screen.getByRole('heading',{name:'Secondo'})).toBeTruthy()
  fireEvent.click(screen.getByRole('button',{name:/Riduci/}));swipe(100,150,250,150);expect(screen.getByRole('heading',{name:'Primo'})).toBeTruthy()
 })
-it('nasconde la trascrizione visiva se configurato e la mostra se manca l’immagine',()=>{
+it('nasconde la trascrizione visiva e la mostra se manca l’immagine',()=>{
  Object.defineProperty(HTMLDialogElement.prototype,'showModal',{configurable:true,value:function(this:HTMLDialogElement){this.setAttribute('open','')}})
- render(<EvidenceGallery day={24} documents={[{id:'doc',title:'Documento',text:'Testo accessibile',src:'/doc.png',fallbackText:true,transcriptScreenReaderOnly:true}]}/>);fireEvent.click(screen.getByRole('button',{name:'Esamina Documento'}))
+ render(<EvidenceGallery day={24} documents={[{id:'doc',title:'Documento',text:'Testo accessibile',src:'/doc.png',fallbackText:true}]}/>);fireEvent.click(screen.getByRole('button',{name:'Esamina Documento'}))
  expect(screen.queryByText('Leggi la trascrizione')).toBeNull();expect(screen.getByText('Testo accessibile').className).toBe('evidence-screenreader-transcript')
  fireEvent.error(screen.getByAltText('Documento'));expect(screen.getByText('Testo accessibile').closest('.evidence-transcript')).not.toBeNull()
 })

@@ -1089,3 +1089,66 @@ main.day-main { max-width: none; padding-inline: clamp(24px, 3.35vw, 48px); }
 @media(prefers-reduced-motion:reduce){.frequency-instrument.is-stable .frequency-glass{animation:none}}
 @media(max-width:520px){.frequency-slots,.frequency-options{grid-template-columns:repeat(3,minmax(0,1fr))}.frequency-instrument .frequency-slot{min-height:100px}}
 .frequency-feedback { max-width:760px; margin:1rem auto; padding:1rem 1.2rem; border:1px solid #c88f72; border-left:4px solid #e2ae82; border-radius:3px; background:#4b2d2b; color:#fff0df; text-align:left; line-height:1.5; }
+/* Banco alchemico del Giorno 16. */
+.lab-bench { max-width:760px; margin:auto; text-align:left; color:#ecddcb; }
+.lab-intro { text-align:center; padding:1.3rem; border:1px solid #94774f; background:radial-gradient(ellipse at top,#9b6a3544,transparent 70%),#29242b; }
+.lab-kicker { margin:0 0 .5rem; color:#d7ad75; font:700 .7rem var(--font-label); letter-spacing:.14em; text-transform:uppercase; }
+.lab-intro h3,.lab-paper h3 { margin:.3rem 0; color:#f5dfbd; font:normal 1.5rem var(--font-display); }.lab-intro > p:last-child { margin:.6rem 0 0; line-height:1.5; }
+.lab-section { margin-top:1rem; padding:clamp(15px,2.5vw,23px); border:1px solid #786750; background:linear-gradient(145deg,#372d2d,#27252c); box-shadow:inset 0 1px #d8b78324; }
+.lab-section-title { display:flex; align-items:flex-start; gap:.8rem; margin-bottom:1rem; }.lab-section-title > span { display:grid; place-items:center; width:2rem; height:2rem; flex:none; border:1px solid #a28258; border-radius:50%; color:#e4c18d; font:.72rem var(--font-label); }.lab-section-title h3 { margin:0; color:#f5e0bf; font:normal 1.2rem var(--font-display); }.lab-section-title p { margin:.3rem 0 0; color:#d6c7b6; font-size:.9rem; line-height:1.45; }
+.lab-shelf { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.6rem; }
+.lab-bottle { display:flex; flex-direction:column; align-items:center; gap:.35rem; min-width:0; padding:.65rem .4rem; border:1px solid #77604b; border-radius:3px; background:linear-gradient(#3b302b,#272326); text-align:center; }
+.lab-bottle svg { display:block; width:48px; height:72px; filter:drop-shadow(0 4px 4px #0008); }.lab-bottle-info { display:flex; flex-direction:column; gap:.25rem; flex:1; }.lab-bottle-info strong { color:#f6e4c7; font:700 .9rem/1.3 var(--font-display); }.lab-bottle-info span { color:#d8c2a2; font-size:.76rem; line-height:1.3; }
+.lab-dose { display:flex; align-items:center; justify-content:center; gap:.3rem; }.lab-bench button { min-height:44px; padding:.55rem .8rem; border:1px solid #a58a67; border-radius:3px; background:linear-gradient(#5b4840,#3c3433); color:#f6e7d0; font-weight:700; }.lab-dose button { min-width:44px; padding:0; font-size:1.25rem; }.lab-dose output { min-width:1.6rem; color:#f5d7a4; font-weight:bold; text-align:center; }.lab-bench button:disabled { opacity:.48; }.lab-bench button:focus-visible { outline:3px solid #ffe1a2; outline-offset:2px; }
+.lab-chamber { text-align:left; }.lab-apparatus { display:grid; place-items:center; min-height:150px; margin:.8rem 0; overflow:hidden; border:1px solid #755a3b; background:radial-gradient(ellipse at center,#93633155,transparent 65%),#211e22; }.lab-vessel { position:relative; display:grid; place-items:center; width:90px; height:100px; border:4px solid #bc9762; border-radius:18px 18px 35px 35px; background:linear-gradient(#e8d2a312,#e1b57233); color:#e6c38a; box-shadow:inset 0 0 18px #ffd99a22,0 5px 15px #0007; }.lab-vessel::before { content:''; position:absolute; top:-14px; width:34px; height:14px; border:4px solid #bc9762; border-bottom:0; border-radius:5px 5px 0 0; }
+.lab-apparatus.is-active .lab-vessel span { animation:lab-glow 1.5s ease-out; }.lab-apparatus.is-active .lab-vessel::after { content:'°  ·  °'; position:absolute; bottom:15px; color:#ffe2a0; animation:lab-bubbles 1.5s ease-out both; }
+@keyframes lab-glow { 50% { text-shadow:0 0 15px #ffe1a4; transform:scale(1.25); } } @keyframes lab-bubbles { from { transform:translateY(0);opacity:.8 } to { transform:translateY(-50px);opacity:0 } }
+.lab-selected { display:flex; flex-wrap:wrap; gap:.4rem; margin:.75rem 0; }.lab-selected span { padding:.4rem .6rem; border:1px solid #887057; background:#252228; color:#e9d7bc; font-size:.9rem; }
+.lab-tools { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.5rem; }.lab-tools button { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.2rem; min-width:0; font-size:.85rem; }.lab-tools button span { color:#e8c185; font-size:1.5rem; }.lab-tools button[aria-pressed="true"] { border-color:#efc783; background:#795637; box-shadow:inset 0 0 0 1px #efc783; }
+.lab-execute,.lab-log-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:.6rem; margin-top:1rem; }.lab-bench button.primary { background:linear-gradient(#e1b46d,#af793b); border-color:#e9c58e; color:#2d1d12; }
+.lab-feedback { padding:.8rem 1rem; border-left:3px solid #d0a16d; background:#453633; color:#f7e5d1; line-height:1.5; }.lab-log ol { padding-left:1.6rem; }.lab-log li { margin:.7rem 0; padding-left:.2rem; }.lab-log li span { display:block; line-height:1.45; }.lab-log li span+span { color:#e9c58f; }
+.lab-paper { margin-top:1.3rem; padding:1.3rem; border:1px solid #a58863; background:linear-gradient(130deg,#f4e6cc,#dcc5a5); color:#40302a; text-align:center; }.lab-paper .lab-kicker { color:#8e6744; }.lab-paper h3 { color:#4f3530; }.lab-blank-paper { height:110px; margin:1rem 0; border:1px solid #c6af90; background:#f4ead7; box-shadow:inset 0 0 22px #ab8b6833; }.lab-paper blockquote { margin:1.3rem auto; max-width:48ch; font:italic 1.05rem/1.7 var(--font-display); }.lab-paper.is-revealed blockquote { animation:lab-reveal 1.6s ease-out both; } @keyframes lab-reveal {from{opacity:0;filter:blur(2px)}to{opacity:1;filter:none}}
+@media(max-width:500px){.lab-shelf{grid-template-columns:repeat(2,minmax(0,1fr))}.lab-tools{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.lab-apparatus.is-active .lab-vessel span,.lab-apparatus.is-active .lab-vessel::after,.lab-paper.is-revealed blockquote{animation:none}}
+.lab-apparatus { position:relative; }
+.lab-apparatus.is-active::before { content:''; position:absolute; top:12%; left:calc(50% - 20px); width:40px; height:45px; background:radial-gradient(ellipse,#f6dfb766,transparent 68%); filter:blur(3px); animation:lab-steam 1.5s ease-out both; pointer-events:none; }
+@keyframes lab-steam { from { transform:translateY(22px);opacity:.7 } to { transform:translateY(-18px);opacity:0 } }
+@media(prefers-reduced-motion:reduce){.lab-apparatus.is-active::before{animation:none;opacity:0}}
+.lab-tool-icon { display:block; width:30px; height:30px; color:#e8c185; }
+.lab-chamber .lab-selected { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr)); gap:.65rem; margin:1rem 0; }
+.lab-selected-bottle { display:flex; align-items:center; gap:.7rem; min-width:0; padding:.55rem .8rem; border:1px solid #866b4d; border-radius:3px; background:linear-gradient(115deg,#46362c,#29262a); box-shadow:inset 0 1px #e8c18524,0 3px 8px #0003; }
+.lab-selected-bottle svg { flex:none; width:39px; height:59px; filter:drop-shadow(0 3px 3px #0008); }
+.lab-selected-copy { display:flex; flex-direction:column; gap:.35rem; min-width:0; }
+.lab-selected-copy strong { color:#f5e2c5; font:700 .95rem/1.25 var(--font-display); overflow-wrap:anywhere; }
+.lab-selected-copy small { color:#d9bb91; font:.8rem/1.3 var(--font-body); }
+.lab-selected-empty { margin:0; padding:.8rem 1rem; border:1px dashed #78654f; color:#d5c4ad; background:#242126; font-size:.9rem; }
+/* Plancia delle frequenze: cornice più leggera e comandi leggibili. */
+.frequency-instrument { padding:clamp(18px,3vw,28px); border:1px solid #a17d51; background:radial-gradient(ellipse at 50% 0%,#9a693c33,transparent 48%),linear-gradient(145deg,#382c2d,#25242c 72%); box-shadow:inset 0 0 0 4px #211d23,inset 0 0 0 5px #b38b5655,0 8px 24px #0005; }
+.frequency-heading h3 { margin:.45rem 0; font-size:clamp(1.45rem,3vw,1.8rem); }.frequency-heading p:last-child { max-width:44ch; margin:.6rem auto 1.35rem; font-size:.96rem; }
+.frequency-instrument .frequency-slots { gap:.55rem; }
+.frequency-instrument .frequency-slot { min-height:126px; padding:.65rem .25rem; gap:.45rem; border-color:#7f6a53; background:linear-gradient(#30272a,#211f25); box-shadow:inset 0 1px #d9b37922; }
+.frequency-instrument .frequency-slot.is-active { border-color:#f2d293; background:linear-gradient(#514033,#2e292a); box-shadow:inset 0 0 0 1px #d6ab6b,0 0 12px #d6aa5c44; }
+.frequency-number { color:#d7b585; letter-spacing:.12em; }.frequency-slot-name { color:#f3e4ce; font-size:.8rem; }
+.frequency-instrument .frequency-palette { margin-top:1.25rem; padding:clamp(14px,2.5vw,19px); background:#24222a; border-color:#776450; box-shadow:inset 0 1px #d9b37922; }
+.frequency-instrument .frequency-palette-heading { align-items:center; gap:.5rem; margin-bottom:.85rem; }.frequency-instrument .frequency-palette-heading p { margin:0; padding:.35rem .55rem; border:1px solid #806b51; border-radius:2px; background:#302b2c; }
+.frequency-instrument .frequency-options { gap:.5rem; }.frequency-instrument .frequency-options button { min-height:88px; gap:.45rem; border-color:#816d57; background:linear-gradient(#453732,#302a2c); box-shadow:inset 0 1px #d9b37922; }
+.frequency-instrument .frequency-actions { gap:.65rem; margin-top:1.35rem; }.frequency-instrument .frequency-actions button { min-height:48px; border-radius:3px; }.frequency-instrument .frequency-actions .frequency-reset { border-color:#957c69; background:#302a2e; color:#ebdaca; }.frequency-instrument .frequency-actions .primary { min-width:180px; }
+@media(max-width:520px) { .frequency-instrument .frequency-slot { min-height:100px; } .frequency-instrument .frequency-actions button { flex:1 1 150px; } .frequency-instrument .frequency-actions .primary { flex-basis:100%; order:-1; } }
+
+/* Esiti degli enigmi: una piccola targa distinta dai comandi. */
+.game-feedback:empty { display:none; }
+.game-feedback:not(:empty) { --feedback-accent:#d8a07f; display:flex; align-items:flex-start; gap:.85rem; max-width:760px; margin:1.4rem auto .7rem; padding:1rem 1.15rem; border:1px solid #916955; border-left:3px solid var(--feedback-accent); border-radius:3px; background:linear-gradient(110deg,#513632,#332a2c); color:#f7e9db; text-align:left; box-shadow:inset 0 1px #ffffff12,0 4px 12px #0003; }
+.game-feedback--success:not(:empty) { --feedback-accent:#a8bc90; border-color:#758469; background:linear-gradient(110deg,#35433a,#2a302d); }
+.game-feedback--warning:not(:empty) { --feedback-accent:#e0b36e; border-color:#9e8058; background:linear-gradient(110deg,#4c3c2d,#332e2c); }
+.game-feedback--info:not(:empty) { --feedback-accent:#c5ae8c; border-color:#82725f; background:linear-gradient(110deg,#403833,#2d2b2d); }
+.game-feedback-icon { display:grid; place-items:center; flex:none; width:2rem; height:2rem; border:1px solid var(--feedback-accent); border-radius:50%; background:#1c1b1d55; color:var(--feedback-accent); font:700 1rem/1 sans-serif; }
+.game-feedback-copy { min-width:0; padding-top:.05rem; }
+.archive-puzzle .game-feedback-copy strong { display:block; margin:0 0 .3rem; color:#f7e7cf; font:700 1rem/1.3 var(--font-display); }
+.archive-puzzle .game-feedback-copy p { margin:.2rem 0 0; color:#f5e5d7; font:.92rem/1.55 var(--font-body); text-align:left; }
+.archive-puzzle .answer-success { max-width:36rem; margin:1.5rem auto; padding:1.35rem 1rem; border:1px solid #77876e; border-radius:3px; background:linear-gradient(135deg,#354239,#292d2c); box-shadow:inset 0 1px #ffffff16,0 4px 12px #0003; }
+
+/* Serratura del cassetto delle cartoline. */
+.postcard-drawer form { max-width:32rem; margin:1.5rem auto 0; padding:clamp(1rem,3vw,1.8rem); border:2px solid #986d3d; border-radius:4px; background:repeating-linear-gradient(0deg,#422b20 0,#563a28 9px,#4a3022 18px); box-shadow:inset 0 0 0 4px #271c1b,inset 0 0 0 5px #ba8b57,0 7px 18px #0006; }
+.archive-puzzle.postcard-drawer form label { display:block; margin-bottom:.75rem; color:#f5dfbc; text-align:center; }
+.postcard-drawer .numeric-code { margin-inline:auto; }
+.postcard-drawer .puzzle-actions { margin-top:1.15rem; }
