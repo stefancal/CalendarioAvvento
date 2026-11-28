@@ -2,7 +2,7 @@
 import { assetManifest } from '../content/assets'
 import type { DocumentDefinition } from '../game/types'
 
-type Evidence = { id: string; title: string; src?: string; alt: string; description?: string; fallbackText?: string; preserveLines?: boolean }
+type Evidence = { id: string; title: string; src?: string; alt: string; description?: string; fallbackText?: string; preserveLines?: boolean; transcriptScreenReaderOnly?: boolean }
 
 function EvidenceCard({item, open}: {item: Evidence; open: () => void}) {
   const [failed, setFailed] = useState(false)
@@ -21,6 +21,7 @@ function EvidenceViewer({items, initialIndex, close}: {items: Evidence[]; initia
   const dialogRef = useRef<HTMLDialogElement>(null)
   const closeRef = useRef<HTMLButtonElement>(null)
   const scrollRef = useRef<HTMLDivElement>(null)
+  const touchStart = useRef<{x:number; y:number} | null>(null)
   const [zoom, setZoom] = useState(1)
   const [failed, setFailed] = useState(false)
   useEffect(() => {
@@ -34,12 +35,16 @@ function EvidenceViewer({items, initialIndex, close}: {items: Evidence[]; initia
   const navigate = (next: number) => { setIndex(next); setFailed(false); setZoom(1); scrollRef.current?.scrollTo?.({left: 0, top: 0}) }
   const reset = () => { setZoom(1); scrollRef.current?.scrollTo({left: 0, top: 0}) }
   return <dialog className="evidence-viewer" ref={dialogRef} onClose={close} aria-labelledby="evidence-viewer-title">
-    <div className="evidence-viewer-header"><h2 id="evidence-viewer-title">{item.title}</h2><button ref={closeRef} type="button" className="evidence-close" onClick={() => dialogRef.current?.close()} aria-label="Chiudi documento">×</button></div>
-    {items.length > 1 && <nav className="evidence-navigation" aria-label="Navigazione tra i reperti"><button type="button" disabled={index === 0} onClick={() => navigate(index - 1)}><span aria-hidden="true">←</span> Precedente</button><span className="evidence-count">{index + 1} / {items.length}</span><button type="button" disabled={index === items.length - 1} onClick={() => navigate(index + 1)}>Successivo <span aria-hidden="true">→</span></button></nav>}
-    <div className="evidence-scroll" ref={scrollRef} tabIndex={0} aria-label="Immagine del reperto, scorri per esplorare">
+    <div className="evidence-viewer-header"><div className="evidence-viewer-heading"><span className="evidence-viewer-kicker">La Linea 24 · Reperti</span><h2 id="evidence-viewer-title">{item.title}</h2></div><button ref={closeRef} type="button" className="evidence-close" onClick={() => dialogRef.current?.close()} aria-label="Chiudi documento">×</button></div>
+    {items.length > 1 && <><nav className="evidence-navigation" aria-label="Navigazione tra i reperti"><button type="button" disabled={index === 0} onClick={() => navigate(index - 1)}><span aria-hidden="true">←</span> Precedente</button><span className="evidence-count">{index + 1} / {items.length}</span><button type="button" disabled={index === items.length - 1} onClick={() => navigate(index + 1)}>Successivo <span aria-hidden="true">→</span></button></nav><p className="evidence-swipe-hint">{zoom === 1 ? 'Scorri a destra o a sinistra per cambiare reperto.' : 'Con lo zoom attivo puoi spostarti nell’immagine. Riporta lo zoom al 100% per scorrere tra i reperti.'}</p></>}
+    <div className={`evidence-scroll${items.length > 1 && zoom === 1 ? ' evidence-swipe-ready' : ''}`} ref={scrollRef} tabIndex={0} aria-label="Immagine del reperto, scorri per esplorare"
+      onTouchStart={event => { const target=event.target; touchStart.current = items.length > 1 && zoom === 1 && event.touches.length === 1 && !(target instanceof Element && target.closest('button, summary, a, input, textarea, select')) ? {x:event.touches[0].clientX,y:event.touches[0].clientY} : null }}
+      onTouchMove={event => { if (event.touches.length !== 1) touchStart.current=null }}
+      onTouchCancel={() => { touchStart.current=null }}
+      onTouchEnd={event => { const start=touchStart.current; touchStart.current=null; if (!start || event.touches.length || event.changedTouches.length !== 1 || zoom !== 1) return; const dx=event.changedTouches[0].clientX-start.x,dy=event.changedTouches[0].clientY-start.y; if (Math.abs(dx)<70 || Math.abs(dx)<Math.abs(dy)*1.5) return; const next=index+(dx<0?1:-1); if (next>=0 && next<items.length) navigate(next) }}>
       {item.description && <p className="evidence-description">{item.description}</p>}
       {item.src && !failed ? <div className="evidence-full" style={{width: `${zoom * 100}%`}}><img src={item.src} alt={item.alt} onError={() => { setFailed(true); if (import.meta.env.DEV) console.warn(`Immagine non disponibile per il reperto: ${item.title}`, item.src) }}/></div> : item.fallbackText ? <article className="evidence-transcript" style={{width: `${zoom * 100}%`}}><p className={item.preserveLines ? "evidence-preserve-lines" : undefined}>{item.fallbackText}</p></article> : <p className="evidence-missing">{item.title} — immagine non disponibile.</p>}
-      {item.src && !failed && item.fallbackText && <details className="evidence-accessible-text"><summary>Leggi la trascrizione</summary><p className={item.preserveLines ? "evidence-preserve-lines" : undefined}>{item.fallbackText}</p></details>}
+      {item.src && !failed && item.fallbackText && (item.transcriptScreenReaderOnly ? <p className="evidence-screenreader-transcript">{item.fallbackText}</p> : <details className="evidence-accessible-text"><summary>Leggi la trascrizione</summary><p className={item.preserveLines ? 'evidence-preserve-lines' : undefined}>{item.fallbackText}</p></details>)}
     </div>
     <div className="evidence-zoom" role="group" aria-label="Zoom del reperto">
       <svg className="evidence-zoom-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m14.5 14.5 5 5"/></svg>
@@ -52,7 +57,7 @@ function EvidenceViewer({items, initialIndex, close}: {items: Evidence[]; initia
 
 export function EvidenceGallery({day, documents}: {day: number; documents: DocumentDefinition[]}) {
   const [selected, setSelected] = useState<Evidence | null>(null)
-  const items: Evidence[] = documents.map(d => ({id: d.id, title: d.title, src: assetManifest.documents[day]?.[d.id] ?? d.src ?? d.image, alt: d.alt ?? d.imageAlt ?? d.title, description: d.description, preserveLines: d.preserveLines, fallbackText: d.fallbackText ? d.text : undefined}))
+  const items: Evidence[] = documents.map(d => ({id: d.id, title: d.title, src: assetManifest.documents[day]?.[d.id] ?? d.src ?? d.image, alt: d.alt ?? d.imageAlt ?? d.title, description: d.description, preserveLines: d.preserveLines, transcriptScreenReaderOnly: d.transcriptScreenReaderOnly, fallbackText: d.fallbackText ? d.text : undefined}))
   return <section className="evidence-gallery" aria-labelledby={`evidence-heading-${day}`}><div className="evidence-heading"><p className="eyebrow">Le tracce del viaggio</p><h2 id={`evidence-heading-${day}`}>Indizi e reperti</h2><p>Esamina i reperti per risolvere l’enigma.</p></div>{items.length ? <div className="evidence-grid">{items.map(item => <EvidenceCard key={item.id} item={item} open={() => setSelected(item)}/>)}</div> : <p>Nessun reperto disponibile.</p>}{selected && <EvidenceViewer items={items} initialIndex={items.findIndex(item => item.id === selected.id)} close={() => setSelected(null)}/>}</section>
 }
 

@@ -1,0 +1,31 @@
+﻿/* Compositore delle memorie: schede di archivio e tastiera della macchina. */
+.memory-composer { max-width:760px; margin:auto; text-align:left; }
+.memory-intro { display:flex; align-items:flex-start; gap:.8rem; margin:0 0 1.4rem; color:#ddd0c5; }
+.memory-intro > span { color:#d8ac70; font-size:1rem; line-height:1.6; }.memory-intro p { margin:0; line-height:1.6; }
+.memory-sheets { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
+.memory-composer .memory-row { min-width:0; margin:0; padding:clamp(16px,2.5vw,22px); border:1px solid #75645a; border-radius:3px; background:linear-gradient(145deg,#383034,#29262e); box-shadow:0 5px 14px #0003,inset 0 1px #e5c49a20; }
+.memory-composer .memory-row.is-active { border-color:#d6af77; box-shadow:inset 0 3px #c5975c,0 5px 16px #0005; }
+.memory-composer .memory-row-header { display:flex; align-items:flex-start; justify-content:space-between; gap:.5rem; }
+.memory-composer .memory-eyebrow { margin:0 0 .35rem; color:#cda674; font:700 .68rem/1.3 var(--font-label); letter-spacing:.13em; text-transform:uppercase; }
+.memory-composer .memory-row-header h3,.memory-composer .memory-keyboard h3 { margin:0; color:#fae9d1; font:normal 1.22rem/1.2 var(--font-display); }
+.memory-composer .memory-activate { min-height:44px; padding:.5rem .65rem; border:1px solid #907a68; background:#393235; color:#eadac8; font-size:.78rem; white-space:nowrap; }
+.memory-composer .memory-activate[aria-pressed="true"] { border-color:#d8b27a; background:#6d5038; color:#ffe8c0; }
+.memory-composer .memory-target { min-height:3rem; margin:1rem 0; color:#e5d5c2; font:normal 1rem/1.5 var(--font-display); }
+.memory-composer .memory-composition { gap:.4rem; min-height:68px; padding:.65rem; border:1px solid #68594e; border-radius:2px; background:#201f27; box-shadow:inset 0 2px 8px #0005; }
+.memory-composer .memory-composition button { min-height:40px; padding:.4rem .6rem; border:1px solid #af895b; background:linear-gradient(#775536,#4e3829); color:#ffead0; }
+.memory-composer .memory-empty { color:#c9baaa; font-size:.88rem; }
+.memory-row-tools { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:.5rem; margin-top:.85rem; }
+.memory-typing { flex:1 1 150px; min-width:0; }.memory-typing summary { min-height:44px; padding:.65rem 0; color:#e6c28b; cursor:pointer; font-size:.88rem; text-decoration:underline; text-underline-offset:3px; }
+.memory-composer .memory-clear { min-height:44px; padding:.5rem .6rem; border-color:#766557; background:transparent; color:#e3d0bb; font-size:.8rem; }
+.memory-composer .memory-text-label { margin:.35rem 0 .6rem; }
+.memory-composer .memory-keyboard { margin-top:1.2rem; padding:clamp(16px,3vw,23px); border:1px solid #997e5f; border-radius:3px; background:linear-gradient(135deg,#342a2c,#25232b); box-shadow:inset 0 0 0 3px #211e26,inset 0 0 0 4px #a5885944; }
+.memory-keyboard-heading { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:end; gap:.8rem; margin-bottom:1rem; }
+.memory-composer .memory-destination { margin:0; padding:.4rem .65rem; border:1px solid #8e7353; border-radius:2px; color:#e8d5b9; background:#29242a; font-size:.82rem; }
+.memory-composer .memory-destination strong { color:#ffd99d; }
+.memory-composer .memory-tiles { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:.55rem; }
+.memory-composer .memory-tiles button { min-width:0; min-height:50px; border:1px solid #e4c28d; border-radius:3px; background:linear-gradient(#e4c592,#b98950); color:#2d1e16; font:700 1rem/1 var(--font-display); letter-spacing:.06em; box-shadow:inset 0 1px #fff0cf,0 3px 5px #0007; }
+.memory-composer .memory-tiles button:hover { filter:brightness(1.1); }
+.memory-composer .memory-actions { gap:.7rem; margin:1.5rem 0 0; }.memory-composer .memory-actions button { min-height:48px; padding:.7rem 1rem; }
+@media(max-width:650px) { .memory-sheets { grid-template-columns:1fr; } .memory-composer .memory-target { min-height:0; } }
+@media(max-width:380px) { .memory-composer .memory-tiles { grid-template-columns:repeat(5,minmax(0,1fr)); gap:.3rem; } .memory-composer .memory-tiles button { padding:.4rem .1rem; font-size:.88rem; } }
+.memory-composer .memory-row { cursor:pointer; }

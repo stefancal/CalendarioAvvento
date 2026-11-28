@@ -1,0 +1,64 @@
+{
+  "examples": [
+    [
+      "TA EL NUR VEK",
+      "Elia custodiva la luce."
+    ],
+    [
+      "SU EL NUR VEK",
+      "Elia custodirà la luce."
+    ],
+    [
+      "TA OR NUR VEK",
+      "Il custode custodiva la luce."
+    ],
+    [
+      "TA EL MER VEK",
+      "Elia custodiva il ricordo."
+    ],
+    [
+      "TA EL MER DAL",
+      "Elia liberava il ricordo."
+    ],
+    [
+      "SU OR MER DAL",
+      "Il custode libererà il ricordo."
+    ],
+    [
+      "TA EL NUR NE VEK",
+      "Elia non custodiva la luce."
+    ],
+    [
+      "TA EL NUR VEK",
+      "Elia custodiva la luce."
+    ],
+    [
+      "SU OR MER SIL DAL",
+      "Il custode libererà il ricordo perduto."
+    ],
+    [
+      "SU OR MER DAL",
+      "Il custode libererà il ricordo."
+    ],
+    [
+      "TA OR NUR SIL NE DAL",
+      "Il custode non liberava la luce perduta."
+    ],
+    [
+      "SU EL MER SIL VEK",
+      "Elia custodirà il ricordo perduto."
+    ]
+  ],
+  "tokens": [
+    "TA",
+    "SU",
+    "EL",
+    "OR",
+    "NUR",
+    "MER",
+    "VEK",
+    "DAL",
+    "NE",
+    "SIL"
+  ]
+}

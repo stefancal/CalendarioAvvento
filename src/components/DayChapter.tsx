@@ -11,7 +11,7 @@ export function DayScene({day}: {day: number}) {
   const [failed, setFailed] = useState(false)
   const number = String(day).padStart(2, '0')
   const src = assetManifest.scenes?.[day] ?? `${import.meta.env.BASE_URL}assets/days/day-${number}/scene.png`
-  return <div className="day-scene" aria-hidden="true">{!failed && <img src={src} alt="" loading="lazy" onError={() => setFailed(true)}/>}</div>
+  return <div className={`day-scene${day === 14 ? ' day-scene-contain' : ''}`} aria-hidden="true">{!failed && <img src={src} alt="" loading="lazy" onError={() => setFailed(true)}/>}</div>
 }
 
 export function StoryChapter({text}: {text: string}) {
