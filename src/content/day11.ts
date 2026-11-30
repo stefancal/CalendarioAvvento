@@ -25,7 +25,7 @@ Osservi le valigie.
 Fra tutti quei possibili viaggi, ce n'è uno che forse non è mai stato destinato a cominciare.`
 const success = `La serratura della valigia cede con un lieve scatto.
 
-Solleva il coperchio un odore di cuoio antico. Ti aspetti di trovare abiti, fotografie, forse qualche oggetto personale appartenuto a Elia.
+Sollevi il coperchio e un odore di cuoio antico si diffonde nell'aria. Ti aspetti di trovare abiti, fotografie, forse qualche oggetto personale appartenuto a Elia.
 
 L'interno, invece, è quasi vuoto.
 
@@ -33,7 +33,7 @@ Una cartellina riposa sul fondo, protetta dalle pareti del bagaglio. La apri e n
 
 Sul retro riconosci ormai senza esitazione la grafia di Elia Vetro.
 
-«Le lettere non sono mai partite. Cercatele dove vengono custodite quelle senza destinatario.»
+«Le lettere non sono mai partite. Cercatele dove vengono custodite quelle rimaste senza consegna.»
 
 Rimani a osservare quelle parole.
 

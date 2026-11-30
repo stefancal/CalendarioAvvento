@@ -6,7 +6,7 @@ const intro = `Lasci la bottega seguendo l'indicazione nascosta sotto il carillo
 
 ${entrance}
 
-L'aria sa di olio, metallo e legno vecchio. Centinaia di orologi occupano le pareti, gli scaffali e ogni angolo libero: pendoli, sveglie, piccole casse smaltate. Fra loro riposano ingranaggi, lenti e strumenti di precisione, disposti con la cura di chi intendeva tornare al lavoro dopo una breve pausa. Nessun pendolo oscilla. Tutti gli orologi a parete sono fermi sulle 23:24.
+L'aria sa di olio, metallo e legno vecchio. Centinaia di orologi occupano le pareti, gli scaffali e ogni angolo libero: pendoli, sveglie, piccole casse smaltate. Fra loro riposano ingranaggi, lenti e strumenti di precisione, disposti con la cura di chi intendeva tornare al lavoro dopo una breve pausa. Nessun pendolo oscilla. Diversi orologi a parete sono fermi sulle 23:24.
 
 Una luce calda cade sul banco. Vi sono allineati cinque orologi da tasca, ciascuno contrassegnato da un numero. Le casse hanno forme diverse e mostrano i segni di mani che le hanno portate a lungo. Non c'è nulla, a prima vista, che distingua uno degli esemplari dagli altri; le lancette sembrano custodire soltanto il silenzio della stanza.
 
@@ -16,7 +16,7 @@ In fondo al fascicolo una nota attira la tua attenzione: uno degli oggetti era u
 
 Dietro i vetri la neve continua a cadere. Sul banco una molla si contrae con un suono quasi impercettibile; nessuno degli orologi alle pareti si muove. Avvicini il registro alla lampada e inizi a leggere.`
 
-const success = `Il numero 37 occupa finalmente il suo posto nel registro, accanto alla visita in cui fu consegnata la lettera. Prendi l'orologio dal banco: è più pesante di quanto sembri e il metallo conserva un poco del calore della lampada. Quando lo volti, una sottile scanalatura compare vicino al bordo della cassa.
+const success = `Il numero 37 occupa finalmente il suo posto nel registro. Fu Clara a consegnare la lettera, quella sera, per conto di Elia Vetro. L'orologiaio le affidò proprio questo segnatempo. Prendi l'orologio dal banco: è più pesante di quanto sembri e il metallo conserva un poco del calore della lampada. Quando lo volti, una sottile scanalatura compare vicino al bordo della cassa.
 
 La sfiori con l'unghia. Un piccolo meccanismo nascosto si sblocca con uno scatto e il fondo si solleva appena. All'interno, ripiegata con estrema cura, trovi una minuscola fotografia. La apri senza forzare la carta: mostra Elia Vetro accanto a un'altra figura. Il volto di quest'ultima è stato cancellato con tanta precisione da lasciare intatto tutto ciò che lo circonda.
 
@@ -24,7 +24,7 @@ Sul retro, una frase scritta a mano termina a metà: «Sapevamo che il treno sar
 
 Un rumore interrompe la lettura. Proviene dal fondo del laboratorio, dietro una parete di scaffali. Un pannello si sposta lentamente, liberando un passaggio stretto. Al di là intravedi un archivio ferroviario: file di fascicoli, fotografie e vecchie registrazioni si perdono nell'ombra.
 
-Ripieghi la fotografia e la rimetti al sicuro nell'orologio. Poi ti avvicini all'apertura, mentre gli orologi alle pareti continuano a segnare la stessa ora immobile.`
+Ripieghi la fotografia e la rimetti al sicuro nell'orologio. Poi ti avvicini all'apertura, mentre alcuni orologi alle pareti continuano a segnare le 23:24.`
 
 export const day06: DayDefinition = {
   day:6, status:'ready', title:'Il segreto delle cinque lancette', intro,
@@ -37,19 +37,16 @@ export const day06: DayDefinition = {
     {id:'note2', title:'Appunti dell’orologiaio — pagina 2', fallbackText:true, text:`APPUNTI DELL'OROLOGIAIO\nAnnotazioni recuperate dal laboratorio\n\nI SEGNATEMPO\n\n9. L'orologio numero 11 fu assegnato nella visita immediatamente successiva a quella del numero 42.\n\n10. Il numero 58 fu assegnato immediatamente dopo il numero 37.\n\n11. Il numero 23 venne assegnato dopo il numero 58.\n\n12. L'orologio numero 37 fu assegnato a uno dei clienti che arrivò dopo Dario, ma prima di Ada.`},
   ],
   puzzle:{type:'numeric', label:'Numero dell’orologio a due cifre', digits:2, subtitle:'Qual è il numero dell’orologio associato alla lettera affidata da Elia Vetro?', prompt:'Inserisci il numero identificativo.', errorMessage:'Le lancette restano immobili. Qualche dettaglio del registro non coincide ancora.', successMessage:'Un lieve scatto rompe il silenzio. Il meccanismo dell’orologio si è finalmente sbloccato.', validate: value => value === '37'},
-  hintTitle:'Il valzer delle lancette', hint:`Cinque visite, cinque ore,
-ogni tic nasconde un nome.
+  hintTitle: 'Il tempo delle visite', hint: `Cinque visite in una sera d'inverno,
+cinque segreti da custodire all'interno.
 
-Chi vien prima lascia un segno,
-chi lo segue trova il pegno.
+Chi arriva prima, chi arriva più tardi,
+lascia una traccia se bene la guardi.
 
-Se due passi son vicini,
-non dividerne i destini.
+Oggetti e orologi si devono incontrare,
+senza che alcuno si possa duplicare.
 
-Ogni cosa ha un solo posto,
-anche ciò che resta nascosto.
-
-Tra le righe cerca il filo,
-e il mistero sarà meno sottile.`,
+Quando ogni visita avrà la sua storia,
+un solo segnatempo custodirà la memoria.`,
   success, diary:'', diarySections:[{type:'narration',text:intro.replace(entrance, 'La porta del laboratorio porta il numero 24. La oltrepassi e osservi la stanza.')}, {type:'narration',text:success}],
 }

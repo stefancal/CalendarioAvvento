@@ -22,7 +22,7 @@ Al centro del tavolo riposa un foglio apparentemente bianco. Accanto, una breve 
 
 Sfiori la carta. Non distingui alcun segno, nemmeno inclinando il foglio verso la lampada.
 
-Ti tornano in mente i volti cancellati dalle fotografie e le parole scomparse dai documenti ferroviari.
+Ti torna in mente il volto cancellato da entrambe le fotografie, insieme alle parole scomparse dai documenti ferroviari.
 
 Non sai ancora se anche quelle assenze possano essere recuperate. Ma per la prima volta la possibilità ti sembra meno assurda.
 
@@ -53,7 +53,7 @@ Forse hai cercato troppo a lungo le ragioni di un uomo soltanto nel suo lavoro.
 
 Ti avvicini alla finestra del laboratorio. Fra gli alberi, oltre la neve, immagini il sentiero raffigurato sul foglio.
 
-Il Controllore ti ha invitata a cercare un macchinista scomparso.
+Il Controllore ti ha invitata a ripercorrere la strada interrotta da un macchinista scomparso.
 
 Ma ciò che stai per conoscere potrebbe essere la storia di una persona che aveva qualcosa, o qualcuno, da proteggere.`
 export const ingredientsTranscript=`CATALOGO DELLE SOSTANZE\nDotazione del laboratorio – Dicembre 1976\n\nEssenza lunare – 2 dosi. Azzurro, simbolo della mezzaluna. Conserva la luce più debole.\n\nPolvere solare – 2 dosi. Oro, simbolo del sole. Amplifica le frequenze luminose.\n\nLinfa d'inverno – 2 dosi. Verde, simbolo della foglia. Conserva le tracce dei ricordi.\n\nEstratto d'ombra – 2 dosi. Viola, simbolo del rombo. Trattiene ciò che non è visibile.\n\nCristallo neutro – 1 dose. Avorio, simbolo dell'esagono. Stabilizza le sostanze instabili.\n\nLacrima del tempo – 1 dose. Rosso, simbolo della clessidra. Permette di raggiungere ciò che il tempo ha nascosto.`

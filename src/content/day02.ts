@@ -19,23 +19,22 @@ Dal fondo del vagone giunge un lieve tintinnio, simile a quello di una decorazio
     { id: 'tickets', title: 'Biglietti ritrovati', fallbackText: true, text: `LINEA 24 · BIGLIETTI RITROVATI\nOrari indicati dai quadranti locali\n\n041  Valbruna 21:00 → Pontebianco 21:34\n042  Pontebianco 21:40 → Selvaria 22:05\n043  Selvaria 22:10 → Capolinea Nord 22:49\n044  Valbruna 21:20 → Selvaria 22:08\n045  Pontebianco 22:00 → Capolinea Nord 22:53\n046  Valbruna 22:15 → Capolinea Nord 23:17` },
   ],
   puzzle: { type: 'numeric', label: 'Numero del biglietto a tre cifre', digits: 3, subtitle: 'Quale biglietto racconta un viaggio che non può essere avvenuto?', prompt: 'Inserisci il numero del biglietto.', validate: value => value === '046' },
-  hintTitle: 'La filastrocca degli orologi',
-  hint: `Quattro orologi, quattro stazioni,
-segnano il tempo in mille direzioni.
+  hintTitle: 'Il tempo bugiardo', hint: `Quattro stazioni, quattro quadranti,
+non segnano sempre gli stessi istanti.
 
-Se due rintocchi insieme son nati,
-non è detto che sian segnati uguali.
+Confronta gli orari dello stesso momento,
+e scopri il diverso avanzare del tempo.
 
-Rimetti ogni lancetta al suo posto,
-poi conta il viaggio, qualunque sia il costo.
+Misura il viaggio dall'inizio alla fine,
+lungo le rotaie che varcano il confine.
 
-Ma se un treno corre più del possibile,
-tra quei biglietti c'è un viaggio impossibile.`,
+Se il tempo non basta per la percorrenza,
+avrai finalmente trovato l'incoerenza.`,
   success: `Il biglietto 046 rimane fra le tue dita. Gli altri viaggi concedono al treno il tempo necessario; questo no. Lo rigiri piano, aspettandoti di trovare il retro bianco come quello degli altri.
 
 Una firma affiora sotto la luce: Elia Vetro.
 
-Il nome ti sembra familiare, come una parola ascoltata tanto tempo fa e rimasta nascosta ai margini della memoria. Il Controllore non lo aveva mai menzionato. Ripieghi il biglietto con cautela e lo custodisci nel sacchetto, senza sapere ancora a chi appartenesse o perché qualcuno abbia voluto lasciarlo qui.
+Riconosci subito quel nome. È lo stesso che il Controllore ha pronunciato quando sei salita a bordo, attribuendogli la responsabilità dell'interruzione della ferrovia. Non ti aveva però spiegato perché la firma di un macchinista dovesse trovarsi sul biglietto di un passeggero. Ripieghi il biglietto con cautela e lo custodisci nel sacchetto, senza sapere ancora a chi appartenesse o perché qualcuno abbia voluto lasciarlo qui.
 
 In fondo al vagone si accende una luce. La sua striscia dorata attraversa il corridoio e si ferma sulle impronte interrotte. Poi un altoparlante gracchia sopra la tua testa. Per alcuni secondi senti soltanto un fruscio; quindi una voce distante tenta un annuncio: «Attenzione… partenza… cancellata…».
 

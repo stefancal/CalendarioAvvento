@@ -49,7 +49,7 @@ Alzi lo sguardo.
 
 Davanti a te riposano le quattro cartoline, ciascuna testimone di un momento che Elia non ha voluto dimenticare. Ripensi alle lettere mai spedite, alla piazza senza Natale e alla cura con cui ogni suo esperimento sembrava tentare di proteggere qualcosa di fragile.
 
-Per tutto il viaggio hai cercato di comprendere perché un macchinista avesse fatto scomparire la propria ferrovia.
+Per tutto il viaggio hai cercato di comprendere quale ruolo avesse avuto quel macchinista nella scomparsa della propria ferrovia.
 
 Ma forse la domanda è sempre stata sbagliata.
 
@@ -70,21 +70,21 @@ export const day17: Extract<DayDefinition, {status: 'ready'}> = {
     { id: 'postcard2', title: 'Inverno tra le montagne', alt: 'Cartolina con il villaggio di montagna, fronte e retro.', text: `«Alla stazione aspettavamo il ritorno di chi amavamo. Le finestre buie non avevano nulla da raccontarci. Erano quelle illuminate a ricordarci che qualcuno ci stava ancora aspettando.»\n\nE.`, fallbackText: true, preserveLines: true },
     { id: 'postcard3', title: 'Il ritorno a casa', alt: 'Cartolina con la stazione ferroviaria, fronte e retro.', text: `«Quando finalmente raggiungevamo casa, sulla porta trovavamo sempre la stessa ghirlanda. Le stelle dorate che vi avevamo appeso erano il nostro piccolo modo di contare gli anni trascorsi insieme.»\n\nE.`, fallbackText: true, preserveLines: true },
     { id: 'postcard4', title: 'Il nostro Natale', alt: 'Cartolina con la casa nel bosco, fronte e retro.', text: `«Ogni anno tornavamo nella piazza del paese. Quando scendeva la sera, i lampioni si accendevano uno dopo l'altro. Era allora che iniziava davvero il nostro Natale.»\n\nE.`, fallbackText: true, preserveLines: true },
-    { id: 'letter', title: 'Per chi ritrover? questi ricordi', alt: 'Lettera di Elia sulle quattro cartoline.', text: `Valbruna, 5 dicembre 1976
+    { id: 'letter', title: 'Per chi ritroverà questi ricordi', alt: 'Lettera di Elia sulle quattro cartoline.', text: `Valbruna, 5 dicembre 1976
 
 Cara Amica,
 
-sono passati molti anni, ma il Natale, per me, ha sempre lo stesso significato: il viaggio, il ritorno, e la possibilit? di ritrovarsi.
+sono passati molti anni, ma il Natale, per me, ha sempre lo stesso significato: il viaggio, il ritorno, e la possibilità di ritrovarsi.
 
 Per questo, ti lascio un piccolo gioco: quattro cartoline, quattro ricordi dei nostri viaggi insieme, che custodiscono le cifre del codice necessario a proseguire.
 
-Inizia dalla cartolina della piazza e prosegui nell?ordine, interpretando ogni immagine attraverso il retro della cartolina precedente.
+Inizia dalla cartolina della piazza e prosegui nell'ordine, interpretando ogni immagine attraverso il retro della cartolina precedente.
 
 Metti insieme le quattro cifre che troverai e saprai dove andare.
 
-Non ? solo un luogo, ma un ricordo che ancora oggi mi scalda il cuore.
+Non è solo un luogo, ma un ricordo che ancora oggi mi scalda il cuore.
 
-Il treno della Linea 24 ci aspetta ancora, e, chiss?, forse ci porter? di nuovo l? dove tutto ? cominciato.
+Il treno della Linea 24 ci aspetta ancora, e, chissà, forse ci porterà di nuovo là dove tutto è cominciato.
 
 Con affetto,
 Elia`, fallbackText: true, preserveLines: true },

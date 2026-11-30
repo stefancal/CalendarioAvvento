@@ -43,11 +43,11 @@ Eppure, nelle lettere, non hai trovato rabbia. Non hai trovato il desiderio di f
 
 Hai trovato ricordi.
 
-Ripensi agli orologi fermi nel laboratorio, tutti sulla stessa ora, e alla fotografia nascosta nella cassa del numero 37. Che cosa poteva aver compreso Elia sul tempo, per cercare le proprie risposte non più nelle lancette, ma nelle stelle?
+Ripensi agli orologi fermi sulle 23:24 nel laboratorio e alla fotografia nascosta nella cassa del numero 37. Che cosa poteva aver compreso Elia sul tempo, per cercare le proprie risposte non più nelle lancette, ma nelle stelle?
 
 Dietro l'ufficio, un passaggio di servizio conduce alla scala della cupola.
 
-Raccogli lo sguardo verso l'alto. Da una piccola apertura filtra un chiarore azzurro, differente dalla luce calda delle lampade della stazione.
+Alzi lo sguardo. Da una piccola apertura filtra un chiarore azzurro, differente dalla luce calda delle lampade della stazione.
 
 Per la prima volta da quando è cominciato il viaggio, la prossima traccia non ti invita a guardare fra gli oggetti dimenticati dagli uomini.
 

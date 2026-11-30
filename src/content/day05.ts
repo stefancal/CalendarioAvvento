@@ -2,6 +2,8 @@ import type { DayDefinition } from '../game/types'
 
 const intro = `Dalla finestra della sala elettrica osservi la luce appena riapparsa oltre la neve. Appartiene a una bottega addossata alla vecchia stazione. Sopra la vetrina, un'insegna alterna lettere e simboli che non riesci a interpretare. La radio alle tue spalle è tornata silenziosa, ma il nome di Elia Vetro continua a risuonarti nella mente.
 
+Oltre gli edifici della stazione distingui i tetti di un piccolo paese. Ripensi al prospetto delle tratte trovato sul treno: Valbruna. Non sai ancora se ti trovi davvero nel luogo indicato dalle carte o soltanto in una sua inspiegabile somiglianza.
+
 Risalendo la scala, senti sotto i piedi il lieve tremito della linea appena riattivata. Attraversi il corridoio e raggiungi l'uscita: l'aria gelida ti punge il viso, mentre la neve attenua ogni rumore. La porta della bottega è socchiusa. Sulle assi e sui vetri si è accumulata la polvere di molti anni, eppure una striscia di luce calda attraversa la soglia.
 
 Prima ancora di entrare distingui una musica lontana, sottile come il tintinnio di un carillon. Appena spingi la porta, la melodia si interrompe. Rimani in ascolto, ma non senti passi né voci. Solo il piccolo campanello sopra l'ingresso continua a oscillare.
@@ -30,17 +32,16 @@ export const day05: DayDefinition = {
     {id: 'message', title: 'Messaggio cifrato', fallbackText: true, text: `MESSAGGIO RISERVATO — LINEA 24\n\nNOQF FI SEQZM TNRRESSM\n\n«Soltanto chi conosce la chiave saprà dove cercare.»`},
   ],
   puzzle: {type:'text', label:'Istruzione decifrata', subtitle:'Quale istruzione è nascosta nel messaggio cifrato?', prompt:'Scrivi la frase completa.', normalization:{trim:true, caseInsensitive:true}, errorMessage:'Le lettere sembrano ricomporsi, ma il messaggio continua a sfuggirti. Forse la chiave non è ancora completa.', validate: value => value.replace(/\s+/g, ' ') === 'apri il terzo cassetto'},
-  hintTitle: 'Le lettere del Natale',
-  hint: `Sei parole aprono il cammino,
-ma guarda dove nasce ogni righino.
+  hintTitle: 'Il segreto delle lettere', hint: `Fra gli auguri di un Natale lontano,
+sei iniziali si tengono per mano.
 
-Una chiave torna e si ripete,
-tieni la prima, le altre son discrete.
+Se una lettera ritorna sul sentiero,
+basta il primo incontro per svelare il mistero.
 
-Poi le lettere, in fila ordinata,
-completan la strada già iniziata.
+Completa la fila con chi ancora manca,
+senza lasciar nessuna casella bianca.
 
-Se un segno indietro vuoi riportare,
-dall'altro alfabeto devi tornare.`,
+Percorri a ritroso la strada tracciata,
+e la frase nascosta sarà ritrovata.`,
   success, diary:'', diarySections:[{type:'narration', text:intro}, {type:'narration', text:success}],
 }

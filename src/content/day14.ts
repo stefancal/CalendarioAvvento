@@ -32,6 +32,8 @@ const success = `La luce si raccoglie al centro del vetro.
 
 All'inizio distingui soltanto forme confuse. Poi i contorni diventano nitidi e davanti a te appare una piazza illuminata per Natale.
 
+Riconosci il profilo dei tetti che avevi intravisto oltre la stazione. Deve essere Valbruna, molti anni prima che il silenzio si impadronisse delle sue strade.
+
 Le vetrine brillano. Un grande albero occupa il centro della piazza e le persone si fermano ai suoi piedi, scambiandosi saluti e sorrisi. Un bambino trascina un adulto verso le decorazioni, indicando qualcosa fra i rami. Dalle finestre illuminate sembra arrivare il calore delle case.
 
 Fra quelle figure riconosci Elia.

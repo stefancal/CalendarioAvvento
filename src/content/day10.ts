@@ -33,11 +33,11 @@ Scorri le annotazioni, immaginando l'attività che doveva aver animato la stazio
 
 Una nota a margine attira la tua attenzione.
 
-Prima della partenza, Elia Vetro aveva disposto che una valigia speciale fosse affidata al deposito bagagli e conservata separatamente dalle altre.
+Prima della partenza, Elia Vetro aveva affidato al deposito una valigia speciale. Era stata registrata separatamente, ma conservata insieme ai bagagli ordinari, senza alcun segno esterno che permettesse di riconoscerla.
 
 Non ne viene indicato il contenuto.
 
-Rileggi il suo nome. L'uomo che aveva previsto la scomparsa del treno, che aveva lasciato messaggi nascosti e affidato una lettera all'orologiaio, si era preoccupato anche di una semplice valigia.
+Rileggi il suo nome. L'uomo che sembrava conoscere in anticipo il destino del treno, che aveva lasciato messaggi nascosti e affidato una lettera all'orologiaio, si era preoccupato anche di una semplice valigia.
 
 Forse non era destinata a viaggiare.
 

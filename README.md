@@ -17,6 +17,12 @@ npm run build
 
 ## Cloudflare Pages
 
+### Installazione su iPad
+
+Aprire il sito pubblicato in Safari, toccare **Condividi → Aggiungi alla schermata Home** e confermare. Aprendo l'icona, il sito viene mostrato come app. Safari e l'app sulla schermata Home possono avere archivi separati: prima di passare all'app esportare un backup JSON da «Aiuto e backup» in Safari e importarlo nell'app. I due progressi non si sincronizzano automaticamente; usare normalmente una sola versione e conservare un backup. Le preferenze musicali sono separate dal backup dei progressi.
+
+L'app necessita della connessione per giocare e per ricevere i capitoli aggiornati. Un service worker conserva soltanto una pagina di avviso per le aperture senza rete: non memorizza i capitoli, i documenti o le soluzioni. In produzione il sito deve usare HTTPS; `public/_headers` richiede la rivalidazione di HTML, manifest e service worker su Cloudflare Pages. Dopo ogni deploy verificare che un nuovo avvio carichi la nuova build e che un salvataggio precedente rimanga leggibile. Testare installazione, importazione e riapertura anche su iPad Safari fisico.
+
 Collegare il repository a Cloudflare Pages come sito statico. Comando di build: `npm run build`; directory di output: `dist`. Nessun servizio esterno è necessario a runtime.
 
 I progressi sono salvati nel browser, se localStorage è disponibile. Esporta un backup JSON dalle impostazioni; l’importazione sostituisce i progressi dopo conferma. Non c’è sincronizzazione tra dispositivi. Il blocco per data usa l?orologio del dispositivo e non protegge contenuti o risposte da utenti tecnici.

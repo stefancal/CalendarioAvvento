@@ -20,7 +20,7 @@ Sul retro trovi un appunto incompleto, inciso con una grafia frettolosa: «Prima
 
 Riponi la fotografia con attenzione. Nel cassetto rimane una linguetta di cartone che indica un fascicolo di servizio sigillato. Non c’è un nome sulla copertina visibile, soltanto un segno d’archivio ormai sbiadito. Lo lasci dov’è per il momento e memorizzi la sua posizione.
 
-La lampada getta unéombra lunga sugli scaffali. Fuori continua a nevicare; dentro, fra le carte del 1976, unéaltra domanda aspetta di essere aperta.`
+La lampada getta un'ombra lunga sugli scaffali. Fuori continua a nevicare; dentro, fra le carte del 1976, un'altra domanda aspetta di essere aperta.`
 
 export const day07: DayDefinition = {
   day: 7, status: 'ready', title: 'L’archivio delle fotografie perdute', intro,
@@ -32,10 +32,13 @@ export const day07: DayDefinition = {
   puzzle: {type:'numeric', label:'Codice a quattro cifre', digits:4, subtitle:'Quali quattro cifre aprono la serratura dell’archivio?', prompt:'Inserisci le quattro cifre.', errorMessage:'La serratura resta immobile. Controlla l’ordine degli scatti e ciò che la pellicola conserva.', successMessage:'Quattro scatti metallici risuonano nel silenzio. Il cassetto dell’archivio si apre.', validate: value => value === '2749'},
   hintTitle:'La memoria della luce', hint:`Quattro immagini nella notte,
 ma le ore son tutte interrotte.
+
 Non seguire il numero scritto,
 segui il tempo, silente e diritto.
+
 Se una cifra ti pare cambiata,
 cerca l’ombra sulla pellicola salvata.
+
 Ciò che appare può ingannare,
 ma la luce sa ricordare.`,
   success, diary:'', diarySections:[{type:'narration', text:intro}, {type:'narration', text:success}],

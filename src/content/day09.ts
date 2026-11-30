@@ -16,7 +16,7 @@ Ripensi alla frase attribuita a Elia, ritrovata nella cabina dei segnali.
 
 «Se il segnale tace, cercate chi ha firmato l'ordine.»
 
-Qualcuno ha cercato di cancellare quella firma. E qualcuno, forse la stessa persona, ha lasciato abbastanza tracce perché tu potessi arrivare fin qui.
+Qualcosa impedisce di leggere quella firma. Non sai se sia stato un gesto deliberato o una conseguenza degli anni trascorsi. Eppure qualcuno ha lasciato abbastanza tracce perché tu potessi arrivare fin qui.
 
 La luce della scrivania illumina appena un grande quadro meccanico fissato alla parete. Sulla sua superficie corre un intreccio di piccoli binari metallici, simili a quelli dei modellini osservati nella bottega di Valbruma. Questa volta, però, non sembrano appartenere a un giocattolo.
 
